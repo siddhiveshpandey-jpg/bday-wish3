@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday! 🎂</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Pacifico&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffdde8, #e7d5ff, #d5edff);
+    min-height: 100vh;
+    color: #49334e;
+    overflow-x: hidden;
+}
+
+header {
+    text-align: center;
+    padding: 35px 15px 20px;
+}
+
+header h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    color: #e84d91;
+    text-shadow: 2px 3px 8px #ffffff;
+}
+
+header p {
+    margin-top: 10px;
+    color: #775477;
+}
+
+/* Navigation */
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+}
+
+nav button {
+    border: none;
+    padding: 11px 20px;
+    border-radius: 30px;
+    background: white;
+    color: #d94c8c;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 12px #cba5c455;
+}
+
+nav button:hover,
+nav button.active {
+    background: #e84d91;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* Main content */
+
+.container {
+    max-width: 850px;
+    width: 92%;
+    margin: 20px auto 50px;
+    background: #ffffffd9;
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 12px 35px #9b6b9b33;
+    text-align: center;
+    min-height: 350px;
+}
+
+.tab {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.tab.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tab h2 {
+    color: #e84d91;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.big-emoji {
+    font-size: 85px;
+    margin: 20px 0;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.message {
+    line-height: 1.9;
+    font-size: 16px;
+    margin: 15px auto;
+    max-width: 650px;
+}
+
+.highlight {
+    color: #e84d91;
+    font-weight: 700;
+}
+
+.card {
+    background: #fff0f6;
+    border-radius: 18px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.04);
+}
+
+.btn {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #f45b9a, #b66be8);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px #e84d9144;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+#surpriseMessage {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: #ffe5f0;
+    border-radius: 15px;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #875a83;
+    font-size: 13px;
+}
+
+/* Confetti canvas */
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+/* Mobile responsive */
+
+@media(max-width: 600px) {
+    header {
+        padding-top: 25px;
+    }
+
+    nav {
+        gap: 8px;
+        padding: 12px 8px;
+    }
+
+    nav button {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    .container {
+        padding: 22px 16px;
+        margin-top: 10px;
+        min-height: 380px;
+    }
+
+    .tab h2 {
+        font-size: 23px;
+    }
+
+    .big-emoji {
+        font-size: 65px;
+    }
+
+    .message {
+        font-size: 14px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .gallery img {
+        height: 140px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<header>
+    <h1>Happy Birthday! 🎂</h1>
+    <p>A special day for a very special person 💖</p>
+</header>
+
+<nav>
+    <button class="active" onclick="openTab('home',this)">🏠 Home</button>
+    <button onclick="openTab('message',this)">💌 Message</button>
+    <button onclick="openTab('memories',this)">✨ Memories</button>
+    <button onclick="openTab('gallery',this)">📸 Gallery</button>
+    <button onclick="openTab('surprise',this)">🎁 Surprise</button>
+</nav>
+
+<div class="container">
+
+    <!-- HOME TAB -->
+    <section id="home" class="tab active">
+        <h2>It's Your Special Day! 🎉</h2>
+
+        <div class="big-emoji">🎂</div>
+
+        <p class="message">
+            Today is all about celebrating YOU!
+            May your day be filled with endless happiness,
+            laughter, love and unforgettable moments.
+        </p>
+
+        <p class="highlight">
+            Wishing you the happiest birthday ever! ❤️
+        </p>
+
+        <button class="btn" onclick="celebrate()">
+            Celebrate! 🎊
+        </button>
+    </section>
+
+    <!-- MESSAGE TAB -->
+    <section id="message" class="tab">
+        <h2>A Little Birthday Letter 💌</h2>
+
+        <div class="card">
+            <div class="big-emoji">💗</div>
+
+            <p class="message">
+                Dear <span class="highlight">Special Person</span>,
+                <br><br>
+                On your birthday, I just want to remind you
+                how amazing you are. You deserve every bit
+                of happiness this world has to offer.
+                <br><br>
+                May all your dreams come true, may your
+                smile never fade, and may every new day
+                bring something beautiful into your life.
+                <br><br>
+                Keep shining, keep smiling and never stop
+                being the wonderful person you are!
+                <br><br>
+                With lots of love ❤️
+            </p>
+        </div>
+    </section>
+
+    <!-- MEMORIES TAB -->
+    <section id="memories" class="tab">
+        <h2>Beautiful Memories ✨</h2>
+
+        <div class="card">
+            <div class="big-emoji">🌸</div>
+            <h3>Moments Worth Remembering</h3>
+
+            <p class="message">
+                Some moments become memories,
+                some memories become treasures,
+                and some people make life beautiful.
+                <br><br>
+                Here's to more adventures, more laughter,
+                more crazy moments and countless memories
+                together!
+            </p>
+        </div>
+
+        <p class="highlight">
+            The best memories are yet to come! 🥰
+        </p>
+    </section>
+
+    <!-- GALLERY TAB -->
+    <section id="gallery" class="tab">
+        <h2>Birthday Gallery 📸</h2>
+
+        <p class="message">
+            A little collection of beautiful moments!
+        </p>
+
+        <div class="gallery">
+            <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=500"
+                 alt="Birthday celebration">
+
+            <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=500"
+                 alt="Birthday cake">
+
+            <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=500"
+                 alt="Birthday balloons">
+
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=500"
+                 alt="Celebration">
+        </div>
+    </section>
+
+    <!-- SURPRISE TAB -->
+    <section id="surprise" class="tab">
+        <h2>A Little Surprise! 🎁</h2>
+
+        <div class="big-emoji">🎁</div>
+
+        <p class="message">
+            There's something special waiting for you.
+            Are you ready?
+        </p>
+
+        <button class="btn" onclick="showSurprise()">
+            Open Your Gift 💝
+        </button>
+
+        <div id="surpriseMessage">
+            <h2>🎉 SURPRISE! 🎉</h2>
+
+            <p class="message">
+                Happiest Birthdayyy! 🎂❤️✨
+
+I hope tumhara aaj ka din utna hi beautiful ho jitni tumhari smile hai. Hamesha aise hi haste rehna, khush rehna aur apni life mein bohot saari success achieve karna.
+
+Honestly, kuch log bina kisi special reason ke bhi special ban jaate hain, and you're definitely one of them. I hope life tumhe woh sab kuch de jo tum deserve karti ho.
+
+Keep smiling, keep shining and never change the way you are. ❤️
+
+Once again, Happiest Birthday! 🥳🎀 And yes, aaj ke din extra smile karna, because you deserve all the happiness! ✨
+            </p>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    Made with ❤️ and lots of wishes!
+    <br>
+    © Birthday Celebration
+</footer>
+
+<script>
+
+// TAB SWITCHING
+
+function openTab(tabName, button) {
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.classList.remove('active');
+    });
+
+    document.querySelectorAll('nav button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    document.getElementById(tabName).classList.add('active');
+    button.classList.add('active');
+
+    if(tabName === 'surprise') {
+        celebrate();
+    }
+}
+
+// SURPRISE BUTTON
+
+function showSurprise() {
+    const message = document.getElementById('surpriseMessage');
+
+    message.style.display = 'block';
+    celebrate();
+}
+
+// CONFETTI ANIMATION
+
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+
+let particles = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+const colors = [
+    '#ff4f91',
+    '#ffcf56',
+    '#a56bff',
+    '#58d8c5',
+    '#ff795e',
+    '#74b9ff'
+];
+
+function createConfetti(amount = 150) {
+    for(let i = 0; i < amount; i++) {
+        particles.push({
+            x: Math.random() * canvas.width,
+            y: -Math.random() * canvas.height,
+            size: Math.random() * 8 + 4,
+            speed: Math.random() * 4 + 2,
+            angle: Math.random() * 360,
+            rotation: Math.random() * 10 - 5,
+            color: colors[Math.floor(Math.random() * colors.length)]
+        });
+    }
+}
+
+function animateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, index) => {
+        p.y += p.speed;
+        p.x += Math.sin(p.y * 0.02) * 1.5;
+        p.angle += p.rotation;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle * Math.PI / 180);
+
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2,
+                     p.size, p.size * 0.65);
+
+        ctx.restore();
+
+        if(p.y > canvas.height + 20) {
+            particles.splice(index, 1);
+        }
+    });
+
+    requestAnimationFrame(animateConfetti);
+}
+
+function celebrate() {
+    createConfetti(130);
+}
+
+animateConfetti();
+
+// Initial birthday celebration
+
+window.addEventListener('load', () => {
+    celebrate();
+});
+
+</script>
+
+</body>
+</html>
